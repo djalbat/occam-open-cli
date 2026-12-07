@@ -1,7 +1,7 @@
 {
   "name": "occam-open-cli",
   "author": "James Smith",
-  "version": "6.1.291",
+  "version": "6.1.292",
   "license": "MIT, Anti-996",
   "homepage": "https://github.com/djalbat/occam-open-cli",
   "description": "Occam's package management tool.",
@@ -12,8 +12,8 @@
   "dependencies": {
     "argumentative": "^2.0.47",
     "necessary": "^17.7.2",
-    "occam-model": "^1.0.654",
-    "occam-server": "^7.0.153"
+    "occam-model": "^1.0.655",
+    "occam-server": "^7.0.154"
   },
   "devDependencies": {
     "@swc/core": "1.13.20",
