@@ -1,10 +1,9 @@
 "use strict";
 
 import { Readable } from "stream";
-import { headers, contentTypes, statusCodes, requestUtilities, packageUtilities } from "necessary";
+import { headers, contentTypes, statusCodes, requestUtilities, responseUtilities, packageUtilities } from "necessary";
 
 import { retrieveHost } from "./configuration";
-import { contentFromResponse } from "./utilities/response";
 import { statusMessageFromStatusCode } from "./utilities/status";
 import { SERVER_FAILED_TO_RESPOND_ERROR_MESSAGE } from "./messages";
 
@@ -12,6 +11,7 @@ const { getVersion } = packageUtilities,
       { createPostRequest } = requestUtilities,
       { OK_200_STATUS_CODE } = statusCodes,
       { CONTENT_TYPE_HEADER } = headers,
+      { contentFromResponse } = responseUtilities,
       { APPLICATION_JSON_CHARSET_UTF_8_CONTENT_TYPE } = contentTypes;
 
 export default function post(uri, json, callback) {
@@ -38,9 +38,7 @@ export default function post(uri, json, callback) {
       let json = null;
 
       try {
-        const jsonString = content; ///
-
-        json = JSON.parse(jsonString);
+        json = JSON.parse(content);
       } catch (error) {
         if (error) {
           console.log(SERVER_FAILED_TO_RESPOND_ERROR_MESSAGE);
