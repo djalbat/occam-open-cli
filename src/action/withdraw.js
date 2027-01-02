@@ -1,8 +1,8 @@
 "use strict";
 
 import withdrawOperation from "../operation/withdraw";
+import getAccessTokenOperation from "../operation/getAccessToken";
 import areYouSurePromptOperation from "../operation/prompt/areYouSure";
-import getIdentityTokenOperation from "../operation/getIdentityToken";
 import releaseNamePromptOperation from "../operation/prompt/releaseName";
 
 import { executeOperations } from "../utilities/operation";
@@ -11,7 +11,7 @@ import { FAILED_WITHDRAW_MESSAGE, SUCCESSFUL_WITHDRAW_MESSAGE } from "../message
 export default function withdrawAction(releaseName) {
   const password = null,
         operations = [
-          getIdentityTokenOperation,
+          getAccessTokenOperation,
           releaseNamePromptOperation,
           areYouSurePromptOperation,
           withdrawOperation

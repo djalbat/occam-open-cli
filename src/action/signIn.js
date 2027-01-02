@@ -2,7 +2,7 @@
 
 import signInOperation from "../operation/signIn";
 import passwordPromptOperation from "../operation/prompt/password";
-import updateIdentityTokenOperation from "../operation/updateIdentityToken";
+import updateAccessTokenOperation from "../operation/updateAccessToken";
 import emailAddressOrUsernamePromptOperation from "../operation/prompt/emailAddressOrUsername";
 
 import { executeOperations } from "../utilities/operation";
@@ -13,7 +13,7 @@ export default function signInAction(emailAddressOrUsername) {
           emailAddressOrUsernamePromptOperation,
           passwordPromptOperation,
           signInOperation,
-          updateIdentityTokenOperation
+          updateAccessTokenOperation
         ],
         context = {
           emailAddressOrUsername,

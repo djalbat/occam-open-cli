@@ -2,13 +2,14 @@
 
 import { versionUtilities, configurationUtilities } from "necessary";
 
-import { OPEN } from "./constants";
-import { createConfiguration } from "./configuration/version_5_1";
+import { OPEN, ACCESS_TOKEN } from "./constants";
+import { createConfiguration } from "./configuration/version_7_0";
 import { migrateConfigurationToVersion_2_0 } from "./configuration/version_2_0";
 import { migrateConfigurationToVersion_5_0 } from "./configuration/version_5_0";
 import { migrateConfigurationToVersion_5_1 } from "./configuration/version_5_1";
+import { migrateConfigurationToVersion_7_0 } from "./configuration/version_7_0";
 import { CONFIGURATION_FILE_DOES_NOT_EXIST_MESSAGE } from "./messages";
-import { VERSION_1_5, VERSION_2_0, VERSION_5_0, VERSION_5_1 } from "./versions";
+import { VERSION_1_5, VERSION_2_0, VERSION_5_0, VERSION_5_1, VERSION_7_0 } from "./versions";
 
 const { rc } = configurationUtilities,
       { migrate } = versionUtilities,
@@ -32,6 +33,13 @@ export function retrieveOptions() {
   return options;
 }
 
+export function retrieveAccessToken() {
+  const configuration = readConfigurationFile(),
+        { accessToken } = configuration;
+
+  return accessToken;
+}
+
 export function retrieveShellCommands() {
   const configuration = readConfigurationFile(),
         { shellCommands } = configuration;
@@ -39,16 +47,15 @@ export function retrieveShellCommands() {
   return shellCommands;
 }
 
-export function retrieveIdentityToken() {
-  const configuration = readConfigurationFile(),
-        { identityToken } = configuration;
-
-  return identityToken;
-}
-
 export function updateOptions(options) {
   updateConfigurationFile({
     options
+  });
+}
+
+export function updateAccessToken(accessToken) {
+  updateConfigurationFile({
+    accessToken
   });
 }
 
@@ -58,14 +65,8 @@ export function updateShellCommands(shellCommands) {
   });
 }
 
-export function updateIdentityToken(identityToken) {
-  updateConfigurationFile({
-    identityToken
-  });
-}
-
-export function removeIdentityToken() {
-  updateConfigurationFile(null, "identityToken");
+export function removeAccessToken() {
+  updateConfigurationFile(null, ACCESS_TOKEN);
 }
 
 export function createConfigurationFile() {
@@ -83,9 +84,10 @@ export function migrateConfigurationFile() {
   const migrationMap = {
           [ VERSION_1_5 ]: migrateConfigurationToVersion_2_0,
           [ VERSION_2_0 ]: migrateConfigurationToVersion_5_0,
-          [ VERSION_5_0 ] :migrateConfigurationToVersion_5_1
+          [ VERSION_5_0 ] :migrateConfigurationToVersion_5_1,
+          [ VERSION_5_1 ] :migrateConfigurationToVersion_7_0
         },
-        latestVersion = VERSION_5_1;
+        latestVersion = VERSION_7_0;
 
   json = migrate(json, migrationMap, latestVersion);
 

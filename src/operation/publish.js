@@ -7,7 +7,7 @@ import post from "../post";
 import { PUBLISH_API_URI } from "../uris";
 
 export default function publishOperation(proceed, abort, context) {
-  const { tail, follow, dryRun, release, logLevel, releaseName, identityToken } = context,
+  const { tail, follow, dryRun, release, logLevel, releaseName, accessToken } = context,
         uri = `${PUBLISH_API_URI}/${releaseName}`,
         json = {
           tail,
@@ -15,7 +15,7 @@ export default function publishOperation(proceed, abort, context) {
           dryRun,
           release,
           logLevel,
-          identityToken
+          accessToken
         };
 
   post(uri, json, (json) => {

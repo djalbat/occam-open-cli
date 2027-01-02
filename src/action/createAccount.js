@@ -3,8 +3,8 @@
 import createAccountOperation from "../operation/createAccount";
 import passwordPromptOperation from "../operation/prompt/password";
 import usernamePromptOperation from "../operation/prompt/username";
+import updateAccessTokenOperation from "../operation/updateAccessToken";
 import emailAddressPromptOperation from "../operation/prompt/emailAddress";
-import updateIdentityTokenOperation from "../operation/updateIdentityToken";
 
 import { executeOperations } from "../utilities/operation";
 
@@ -16,7 +16,7 @@ export default function createAccountAction(emailAddress) {
           usernamePromptOperation,
           passwordPromptOperation,
           createAccountOperation,
-          updateIdentityTokenOperation
+          updateAccessTokenOperation
         ],
         context = {
           emailAddress,

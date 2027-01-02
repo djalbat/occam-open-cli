@@ -3,7 +3,7 @@
 import publishOperation from "../operation/publish";
 import loadProjectOperation from "../operation/loadProject";
 import releaseToJSONOperation from "../operation/releaseToJSON";
-import getIdentityTokenOperation from "../operation/getIdentityToken";
+import getAccessTokenOperation from "../operation/getAccessToken";
 import releaseNamePromptOperation from "../operation/prompt/releaseName";
 import executeShellCommandsOperation from "../operation/executeShallCommands";
 import updateMetaJSONFileVersionOperation from "../operation/updateMetaJSONFileVersion";
@@ -14,7 +14,7 @@ import { FAILED_PUBLISH_MESSAGE, SUCCESSFUL_PUBLISH_MESSAGE } from "../messages"
 
 export default function publishAction(releaseName, tail, follow, dryRun, logLevel) {
   const operations = [
-          getIdentityTokenOperation,
+          getAccessTokenOperation,
           releaseNamePromptOperation,
           loadProjectOperation,
           releaseToJSONOperation,

@@ -1,9 +1,9 @@
 "use strict";
 
-const { HOST_URL } = require("../constants"),
-      { VERSION_5_0 } = require("../versions");
+import { HOST_URL } from "../constants";
+import { VERSION_5_0 } from "../versions";
 
-function migrateConfigurationToVersion_5_0(configuration) {
+export function migrateConfigurationToVersion_5_0(configuration) {
   const { hostURL } = configuration,
         version = VERSION_5_0,
         host = hostURL, ///
@@ -19,7 +19,3 @@ function migrateConfigurationToVersion_5_0(configuration) {
 
   return configuration;
 }
-
-module.exports = {
-  migrateConfigurationToVersion_5_0
-};

@@ -13,11 +13,11 @@ export default function signInOperation(proceed, abort, context) {
         };
 
   post(uri, json, (json) => {
-    const { message = null, identityToken = null } = json;
+    const { message = null, accessToken = null } = json;
 
     Object.assign(context, {
       message,
-      identityToken
+      accessToken
     });
 
     proceed();
